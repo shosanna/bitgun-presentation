@@ -153,6 +153,14 @@
     .stat .n { font-size: 18px; }
     nav a.l { font-size: 13px; }
   }
+
+  .tl { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:30px; }
+  .tl div { border-top:3px solid var(--blood); padding-top:10px; }
+  .tl b { display:block; color:var(--accent); font-size:13px; }
+  .feature ul, .challenge ul { font-size:16px; }
+  .simple { list-style:none; padding:0; margin:30px 0 0; display:grid; gap:12px; }
+  .simple li { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:16px 20px; font-size:18px; }
+  @media (max-width:860px){ .tl{grid-template-columns:1fr 1fr;} }
 </style>
 </head>
 <body>
@@ -172,277 +180,128 @@
   <img class="bg" src="img/hero.jpg" alt="BITGUN key art: the player surrounded by a horde of zombies and blood splatter">
   <div class="wrap">
     <h1 class="pixel">BITGUN</h1>
-    <p class="tag">An action roguelite zombie shooter with difficult, satisfying combat. Guns break quickly, and you lose all your gear when you die.</p>
+    <p class="tag">Action roguelite zombie shooter, built with Godot + Rust and released on Steam.</p>
     <div class="chips">
-      <span class="chip red">Released on Steam · 29 Apr 2022</span>
-      <span class="chip">Godot 3.4</span>
-      <span class="chip">Rust (GDNative)</span>
+      <span class="chip red">Steam · April 2022</span>
+      <span class="chip">Godot</span>
+      <span class="chip">Rust</span>
       <span class="chip">GDScript</span>
-      <span class="chip">Windows · Linux</span>
     </div>
     <a class="btn" href="https://store.steampowered.com/app/1673940/BITGUN/" target="_blank" rel="noopener">View on Steam →</a>
   </div>
 </header>
 
-<!-- PITCH + NUMBERS -->
 <section id="overview">
   <div class="wrap">
-    <p class="eyebrow pixel">The pitch</p>
-    <h2>From a 72-hour game jam to a Steam release in one year</h2>
-    <p class="lead">BITGUN started as a Ludum Dare 48 game jam entry written entirely in Godot's scripting language. When the game outgrew GDScript, we moved the systems-heavy parts (AI, pathfinding, inventory, saves and a level-wide "blood canvas") into <b>Rust, loaded into Godot as a native library</b>, and kept gameplay scripting in GDScript. The result is a hybrid two-language architecture that shipped as a commercial game.</p>
-
+    <p class="eyebrow pixel">Overview</p>
+    <h2>Game jam → Steam in one year</h2>
     <div class="stats">
-      <div class="stat"><div class="n">1 yr</div><div class="k">From game jam (Apr 2021) to Steam release (Apr 2022)</div></div>
-      <div class="stat"><div class="n">2</div><div class="k">Developers, small indie studio</div></div>
-      <div class="stat"><div class="n">4.7k</div><div class="k">Commits</div></div>
-      <div class="stat"><div class="n">7.5k</div><div class="k">Lines of Rust at release, plus ~4.2k lines of GDScript</div></div>
-      <div class="stat"><div class="n">16</div><div class="k">Rust classes exposed to the Godot engine</div></div>
-      <div class="stat"><div class="n">6</div><div class="k">JSON configs: guns, armor, mobs, tiles, missions, consumables</div></div>
-      <div class="stat"><div class="n">~130</div><div class="k">Players in the public Steam playtest</div></div>
-      <div class="stat"><div class="n">~1.4k</div><div class="k">Wishlists at launch, about half from Steam Next Fest</div></div>
+      <div class="stat"><div class="n">1 yr</div><div class="k">Jam to release</div></div>
+      <div class="stat"><div class="n">2</div><div class="k">Developers</div></div>
+      <div class="stat"><div class="n">~12k</div><div class="k">Lines of Rust + GDScript</div></div>
+      <div class="stat"><div class="n">~1.4k</div><div class="k">Wishlists at launch</div></div>
     </div>
-
-    <ul class="timeline">
-      <li><div class="when">Apr 2021</div><div class="what">Ludum Dare 48 game jam</div><div class="why">Pure Godot + GDScript prototype: movement, shooting, enemies, blood particles.</div></li>
-      <li><div class="when">May – Jul 2021</div><div class="what">Prototype → game</div><div class="why">Tilesets, dialogs, quests, a minimap, 2D lighting and first procedural level generation, all in GDScript.</div></li>
-      <li class="key"><div class="when">Aug 2021</div><div class="what">The Rust pivot</div><div class="why">GDScript hit its limits with horde pathfinding and level generation. Moved those systems to Rust via godot-rust (GDNative) in about two weeks.</div></li>
-      <li><div class="when">Sep – Oct 2021</div><div class="what">Systems in Rust</div><div class="why">Behavior-tree AI, data-driven JSON configs, the blood canvas, a drag-and-drop RPG inventory, CI building straight to Steam.</div></li>
-      <li><div class="when">Nov 2021</div><div class="what">Public playtest</div><div class="why">Save system, autosave, progression. CI deploys builds to the Steam playtest app.</div></li>
-      <li class="key"><div class="when">Dec 2021</div><div class="what">Scope cut: procedural generation removed</div><div class="why">~1,700 lines of Rust level generation deleted in favour of hand-designed levels.</div></li>
-      <li><div class="when">Jan – Apr 2022</div><div class="what">Content, polish, performance</div><div class="why">Story, cutscenes, boss fights, achievements, a rendering performance pass, Steam Next Fest demo.</div></li>
-      <li class="key"><div class="when">29 Apr 2022</div><div class="what">Steam release</div><div class="why">Followed by patches through v1.6 (balance, settings, stability).</div></li>
-    </ul>
+    <div class="tl">
+      <div><b>Apr 2021</b>Game jam prototype</div>
+      <div><b>Aug 2021</b>Pivot to Rust</div>
+      <div><b>Nov 2021</b>Public playtest</div>
+      <div><b>Apr 2022</b>Steam release</div>
+    </div>
   </div>
 </section>
 
-<!-- ARCHITECTURE -->
 <section id="architecture">
   <div class="wrap">
     <p class="eyebrow pixel">Architecture</p>
     <h2>One engine, two languages</h2>
-    <p class="lead">Godot provides the editor, scenes, rendering and physics. GDScript handles gameplay glue that changes often. Rust owns the stateful, performance-sensitive systems. A central <code>GameState</code> object in Rust acts as a facade that every script talks to.</p>
-
     <div class="arch">
-      <div class="layer godot">
-        <div class="t">Godot 3.4 engine &amp; editor</div>
-        <div class="pills"><span class="pill">~170 scenes</span><span class="pill">TileMaps</span><span class="pill">2D lights</span><span class="pill">particles</span><span class="pill">hand-designed levels</span><span class="pill">cutscenes</span></div>
-      </div>
-      <div class="layer gd">
-        <div class="t">GDScript gameplay layer</div>
-        <div class="pills"><span class="pill">Player</span><span class="pill">Mob</span><span class="pill">Bullet</span><span class="pill">Mission</span><span class="pill">ZombieBoss</span><span class="pill">quests &amp; story</span><span class="pill">props</span></div>
-      </div>
-      <div class="arrow">↕ calls into Rust (<code>GameState.pickup_item(…)</code>) · Rust calls back (<code>owner.call("special_attack")</code>)</div>
-      <div class="layer rust">
-        <div class="t">libbitgun: Rust native library (GDNative, cdylib)</div>
-        <div class="pills"><span class="pill">GameState</span><span class="pill">FastAi + behavior trees</span><span class="pill">GameMap (A*)</span><span class="pill">BloodCanvas</span><span class="pill">Inventory</span><span class="pill">Save slots</span><span class="pill">egui UI &amp; debug tools</span><span class="pill">Steamworks</span><span class="pill">profiling</span></div>
-      </div>
-      <div class="arrow">↑ loaded once at startup with serde</div>
-      <div class="layer data">
-        <div class="t">Data: JSON configs</div>
-        <div class="pills"><span class="pill">guns.json</span><span class="pill">armor.json</span><span class="pill">mobs.json</span><span class="pill">tiles.json</span><span class="pill">missions.json</span><span class="pill">consumables.json</span></div>
-      </div>
-    </div>
-
-    <div class="grid3">
-      <div class="card"><h3>Rust crates used</h3><p><code>gdnative</code>, <code>serde</code>, <code>pathfinding</code>, <code>egui</code>, <code>hecs</code>, <code>puffin</code>, <code>steamworks</code>, plus our own <code>behavior-tree</code>.</p></div>
-      <div class="card"><h3>Build &amp; ship</h3><p>GitHub Actions builds the Rust library for Linux and Windows, exports the Godot project, and uploads to Steam depots: playtest, demo and full game.</p></div>
-      <div class="card"><h3>Reliability</h3><p>A custom panic hook forwards Rust panics with backtraces into Godot's error log and the game, instead of failing silently across the FFI boundary.</p></div>
+      <div class="layer godot"><div class="t">Godot: editor, scenes, rendering</div></div>
+      <div class="layer gd"><div class="t">GDScript: gameplay logic</div></div>
+      <div class="arrow">↕</div>
+      <div class="layer rust"><div class="t">Rust: AI, pathfinding, inventory, saves, blood canvas</div></div>
+      <div class="layer data"><div class="t">JSON configs: guns, mobs, tiles, missions</div></div>
     </div>
   </div>
 </section>
 
-<!-- TECH -->
 <section id="tech">
   <div class="wrap">
-    <p class="eyebrow pixel">Technical highlights</p>
+    <p class="eyebrow pixel">Tech highlights</p>
     <h2>The interesting parts</h2>
 
     <div class="feature">
-      <div class="media"><img src="img/ss4.jpg" alt="Flamethrower fight in a lab: the floor is covered in permanent blood and debris"></div>
+      <div class="media"><img src="img/ss4.jpg" alt="Flamethrower fight: the floor is covered in permanent blood"></div>
       <div>
         <div class="num">01</div>
-        <h3>The blood canvas: destruction that never disappears</h3>
-        <p>Most games fade decals out after a few seconds. We wanted every drop of blood and every corpse to stay for the whole level.</p>
+        <h3>Blood canvas</h3>
         <ul>
-          <li>The level is covered by a <b>3×3 grid of 1024×1024 RGBA textures</b> written on the <b>CPU</b>.</li>
-          <li>Particles, corpses and debris <b>queue</b> pixel writes and sprite "stamps". Each section is updated <b>in one batch per frame</b>, and only if it changed.</li>
-          <li>Blood particles paint trails as they fly and splatter onto walls. When a wall is destroyed, its blood collapses to the floor.</li>
-          <li>Common advice says CPU texture writes are too slow. We <b>measured instead</b>: about 2M pixels per frame at 60 FPS in a test, more than enough.</li>
+          <li>Blood and corpses never disappear</li>
+          <li>Level-wide textures written on the CPU</li>
+          <li>One batched update per frame</li>
         </ul>
       </div>
     </div>
 
     <div class="feature flip">
-      <div class="media"><img src="img/ss1.jpg" alt="Inventory screen showing a pistol tooltip with damage, clip, durability, fire delay and bullet speed"></div>
+      <div class="media"><img src="img/ss1.jpg" alt="Inventory with gun stats loaded from config"></div>
       <div>
         <div class="num">02</div>
-        <h3>Data-driven design with JSON configs</h3>
-        <p>Every gun, armor, mob, tile and mission is defined in JSON and loaded into typed Rust structs with <code>serde</code> at startup.</p>
-<pre><span class="c">// mobs.json → MobConfig</span>
-{ <span class="k3">"name"</span>: <span class="k2">"Zombie"</span>, <span class="k3">"health"</span>: <span class="k1">120</span>,
-  <span class="k3">"move_speed"</span>: <span class="k1">15.0</span>, <span class="k3">"chase_speed"</span>: <span class="k1">25.0</span>,
-  <span class="k3">"charge_speed"</span>: <span class="k1">40.0</span>, <span class="k3">"reaction_speed"</span>: <span class="k1">2.0</span>,
-  <span class="k3">"attack_speed"</span>: <span class="k1">1.0</span>, <span class="k3">"melee_damage"</span>: <span class="k1">30.0</span>,
-  <span class="k3">"loot"</span>: { <span class="k3">"money"</span>: <span class="k1">400</span>, <span class="k3">"items"</span>: [] } }</pre>
+        <h3>Config in JSON</h3>
         <ul>
-          <li>Balance changes (damage, durability, drop rates, level unlocks) need <b>no recompiling</b>.</li>
-          <li>Tile configs drive gameplay: the <code>floor</code> flag builds the pathfinding grid, and <code>destructible</code> plus <code>debris</code> control what bullets can break.</li>
-          <li>Loot uses weighted random tables. Item rarity scales damage.</li>
-          <li>Content and engine work could move <b>in parallel</b>.</li>
+          <li>Guns, mobs, tiles and missions as data</li>
+          <li>Balance changes without recompiling</li>
+          <li>Content and code move in parallel</li>
         </ul>
       </div>
     </div>
 
     <div class="feature">
-      <div class="media"><img src="img/ss6.jpg" alt="Zombies hunting the player through a dark lab under a flashlight cone"></div>
+      <div class="media"><img src="img/ss6.jpg" alt="Zombies hunting the player in a dark lab"></div>
       <div>
         <div class="num">03</div>
-        <h3>Behavior-tree AI in Rust</h3>
-        <p>Each mob runs a <code>FastAi</code> component with a behavior tree over a shared <b>blackboard</b> (anger, visibility, path, cooldowns). Trees are built per mob type with macros:</p>
-<pre><span class="k1">"Zombie"</span> =&gt; <span class="k2">select!</span>[
-    check_knockback(),
-    panic_while_burning(),
-    dash_attack_player(props),
-    look_for_player(),
-    patrol(),
-],</pre>
+        <h3>Behavior-tree AI</h3>
         <ul>
-          <li>Perception uses raycasts. The player counts as "detected" after 0.5 s in sight, and anger builds up and decays.</li>
-          <li>Movement uses <b>A* on a grid</b> built from the tilemap. Mobs skip pathfinding when the player is directly visible.</li>
-          <li>Visibility checks and pathfinding are <b>staggered across frames</b> so hordes don't spike a single frame.</li>
-          <li>Includes an in-game <b>tree visualiser</b> (egui) that highlights the mob whose tree you hover.</li>
+          <li>One tree per mob type</li>
+          <li>A* pathfinding on the tile grid</li>
+          <li>Work spread across frames for hordes</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CHALLENGES -->
 <section id="challenges">
   <div class="wrap">
     <p class="eyebrow pixel">Challenges</p>
     <h2>What was hard</h2>
-
-    <div class="challenge">
-      <h3>1. The boundary between Rust and Godot</h3>
-      <p class="muted">GDNative lets the two sides call each other, but Godot owns the objects, and Rust has to <code>unsafe</code>-ly assume they are still alive.</p>
-      <div class="row">
-        <div>
-          <div class="lbl">What went wrong</div>
-          <ul>
-            <li>Crashes when Rust touched nodes Godot had already freed: a mob dying mid-attack, a level unloading, an item picked up on the same frame.</li>
-            <li>The player controller ended up with <b>state split across both languages</b>, which was hard to reason about.</li>
-            <li>Memory leaks from data objects modelled as nodes instead of reference-counted objects.</li>
-            <li>Profiling across two languages was much harder than in one.</li>
-          </ul>
-        </div>
-        <div>
-          <div class="lbl">How we handled it</div>
-          <ul>
-            <li>Validity checks, deferred calls, clearing references on level unload.</li>
-            <li>A panic hook that reports Rust panics inside the game.</li>
-            <li>Data-only types moved to reference-counted objects.</li>
-            <li>Profiling with puffin, plus custom perf counters (FPS, draw calls).</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="challenge">
-      <h3>2. Scope creep: procedural level generation</h3>
-      <p class="muted">Procedural generation was a major reason we brought in Rust. Rust made it possible, but possible isn't the same as fun.</p>
-      <div class="row">
-        <div>
-          <div class="lbl">What happened</div>
-          <ul>
-            <li>About 2 months on a room/area generator with biome, room and prop configs.</li>
-            <li>The generated levels never reached the quality of hand-made ones.</li>
-          </ul>
-        </div>
-        <div>
-          <div class="lbl">Decision</div>
-          <ul>
-            <li>Deleted ~1,700 lines of generation code.</li>
-            <li>Switched to hand-designed levels, which made it possible to ship in a year.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="challenge">
-      <h3>3. Our own behavior-tree library for a few similar mobs</h3>
-      <p class="muted">We wrote a generic behavior-tree crate with macros and a visual debugger, inspired by AAA talks.</p>
-      <div class="row">
-        <div>
-          <div class="lbl">Reality</div>
-          <ul>
-            <li>Only a handful of mob types, and most trees are the same priority list with small variations.</li>
-            <li>The debugger was used for the first few bugs, then rarely.</li>
-            <li>It added abstraction and per-frame cost for little gain.</li>
-          </ul>
-        </div>
-        <div>
-          <div class="lbl">In hindsight</div>
-          <ul>
-            <li>A <b>rules-based AI</b> (an ordered list of condition → action) or a small state machine would have been enough.</li>
-            <li>It would have been simpler to read, tune and profile.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="challenge">
-      <h3>4. Godot 3 2D rendering performance</h3>
-      <div class="row">
-        <div>
-          <div class="lbl">Problem</div>
-          <ul>
-            <li>2D lights and tilemaps were not batched, so every light multiplied draw calls.</li>
-            <li>Large scenes made the editor slow.</li>
-          </ul>
-        </div>
-        <div>
-          <div class="lbl">Fix</div>
-          <ul>
-            <li>Measured with a draw-call counter, then removed lights from bullets, flames, explosions and pickups.</li>
-            <li>Faked neon lights with sprites, and capped mob counts in the heaviest rooms.</li>
-          </ul>
-        </div>
-      </div>
+    <div class="grid3">
+      <div class="card"><h3>Rust ↔ Godot boundary</h3><p>State split across two languages caused crashes.</p></div>
+      <div class="card"><h3>Scope creep</h3><p>Procedural level generation was cut for hand-made levels.</p></div>
+      <div class="card"><h3>Over-engineered AI</h3><p>Our own behavior-tree library for a few similar mobs, where rules-based AI would have been enough.</p></div>
     </div>
   </div>
 </section>
 
-<!-- LESSONS -->
 <section id="lessons">
   <div class="wrap">
     <p class="eyebrow pixel">Lessons learned</p>
     <h2>What we took from it</h2>
-    <div class="lessons">
-      <div class="lesson"><b>Split languages by state ownership, not by feature.</b><span>Each piece of state should live on exactly one side, behind a narrow interface. Most of our crashes came from shared ownership.</span></div>
-      <div class="lesson"><b>Use the simplest tool that fits.</b><span>A rules list would have done the AI's job. Build the general framework only when you have several real uses for it.</span></div>
-      <div class="lesson"><b>Data-driven design multiplies a small team.</b><span>JSON configs were the best decision of the project. Balance and content never waited on engine work.</span></div>
-      <div class="lesson"><b>Measure before you optimise, or dismiss.</b><span>The "too slow" CPU blood canvas was fast. The real cost was 2D lights, which only a draw-call counter revealed.</span></div>
-      <div class="lesson"><b>Cutting features is a skill.</b><span>Deleting procedural generation was painful, and it's why the game shipped.</span></div>
-      <div class="lesson"><b>Tooling is scope too.</b><span>Debuggers and instrumentation are fun to build. Build them when the pain is real, not in advance.</span></div>
-      <div class="lesson"><b>Ship continuously.</b><span>CI to Steam, a public playtest and a Next Fest demo gave us real feedback and half of our wishlists.</span></div>
-      <div class="lesson"><b>A hybrid engine works, if the boundary is designed.</b><span>A scripting language for gameplay plus a compiled language for systems is a good split, as long as the interface between them is deliberate.</span></div>
-    </div>
+    <ul class="simple">
+      <li>Each piece of state lives on one side of the language boundary</li>
+      <li>The simplest tool that fits</li>
+      <li>Data-driven design multiplies a small team</li>
+      <li>Measure before optimising</li>
+      <li>Cutting features is how you ship</li>
+    </ul>
   </div>
 </section>
 
-<!-- GALLERY -->
 <section id="gallery">
   <div class="wrap">
-    <p class="eyebrow pixel">Screenshots</p>
-    <h2>In the game</h2>
     <div class="gallery">
       <img src="img/ss2.jpg" alt="BITGUN screenshot" loading="lazy">
       <img src="img/ss3.jpg" alt="BITGUN screenshot" loading="lazy">
       <img src="img/ss5.jpg" alt="BITGUN screenshot" loading="lazy">
-      <img src="img/ss7.jpg" alt="BITGUN screenshot" loading="lazy">
-      <img src="img/ss8.jpg" alt="BITGUN screenshot" loading="lazy">
-      <img src="img/ss9.jpg" alt="BITGUN screenshot" loading="lazy">
     </div>
   </div>
 </section>
@@ -450,7 +309,7 @@
 <footer>
   <div class="wrap">
     <a href="https://store.steampowered.com/app/1673940/BITGUN/" target="_blank" rel="noopener"><img src="img/header.jpg" alt="BITGUN on Steam"></a>
-    <div>BITGUN by LogLog Games · Released on Steam, April 2022<br>Art and screenshots from the BITGUN Steam store page.</div>
+    <div>Art and screenshots from the BITGUN Steam store page.</div>
   </div>
 </footer>
 
