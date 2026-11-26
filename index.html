@@ -252,6 +252,10 @@
           <li>Balance changes without recompiling</li>
           <li>Easy to add or change fields without breaking old saves</li>
         </ul>
+<pre><span class="c">// mobs.json</span>
+{ <span class="k3">"name"</span>: <span class="k2">"Zombie"</span>, <span class="k3">"health"</span>: <span class="k1">120</span>,
+  <span class="k3">"chase_speed"</span>: <span class="k1">25.0</span>, <span class="k3">"melee_damage"</span>: <span class="k1">30.0</span>,
+  <span class="k3">"loot"</span>: { <span class="k3">"money"</span>: <span class="k1">400</span> } }</pre>
       </div>
     </div>
 
@@ -275,9 +279,21 @@
     <p class="eyebrow pixel">Challenges</p>
     <h2>What was hard</h2>
     <div class="grid3">
-      <div class="card"><h3>Rust ↔ Godot boundary</h3><p>State split across two languages caused crashes.</p></div>
+      <div class="card"><h3>Rust ↔ Godot boundary</h3><p>State split across two languages caused crashes.</p>
+<pre><span class="c"># GDScript → Rust</span>
+GameState.<span class="k2">gain_experience</span>(mob_props)
+
+<span class="c">// Rust → GDScript</span>
+parent.<span class="k2">call</span>(<span class="k1">"special_attack"</span>, &amp;[])</pre></div>
       <div class="card"><h3>Scope creep</h3><p>Procedural level generation was cut for hand-made levels.</p></div>
-      <div class="card"><h3>Over-engineered AI</h3><p>Our own behavior-tree library for a few similar mobs, where rules-based AI would have been enough.</p></div>
+      <div class="card"><h3>Over-engineered AI</h3><p>Our own behavior-tree library for a few similar mobs, where rules-based AI would have been enough.</p>
+<pre><span class="k1">"Zombie"</span> =&gt; <span class="k2">select!</span>[
+  check_knockback(),
+  panic_while_burning(),
+  dash_attack_player(),
+  look_for_player(),
+  patrol(),
+]</pre></div>
     </div>
   </div>
 </section>
