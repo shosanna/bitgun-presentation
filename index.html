@@ -236,8 +236,8 @@
         <h3>Blood canvas</h3>
         <ul>
           <li>Blood and corpses never disappear</li>
-          <li>Level-wide textures written on the CPU</li>
-          <li>One batched update per frame</li>
+          <li>A 3×3 grid of textures painted on the CPU</li>
+          <li>Grid, not one huge texture: only changed tiles are re-sent to the GPU</li>
         </ul>
       </div>
     </div>
@@ -250,7 +250,7 @@
         <ul>
           <li>Guns, mobs, tiles and missions as data</li>
           <li>Balance changes without recompiling</li>
-          <li>Content and code move in parallel</li>
+          <li>Easy to add or change fields without breaking old saves</li>
         </ul>
       </div>
     </div>
@@ -287,11 +287,9 @@
     <p class="eyebrow pixel">Lessons learned</p>
     <h2>What we took from it</h2>
     <ul class="simple">
-      <li>Each piece of state lives on one side of the language boundary</li>
-      <li>The simplest tool that fits</li>
-      <li>Data-driven design multiplies a small team</li>
-      <li>Measure before optimising</li>
-      <li>Cutting features is how you ship</li>
+      <li><b>Give each piece of game data one owner</b><br><span class="muted">Most crashes came from Rust and Godot both holding the same state.</span></li>
+      <li><b>Start simple, generalise later</b><br><span class="muted">A short list of rules would have done the AI's job without our own library.</span></li>
+      <li><b>Cut features to ship</b><br><span class="muted">Dropping level generation let us finish the game in a year.</span></li>
     </ul>
   </div>
 </section>
